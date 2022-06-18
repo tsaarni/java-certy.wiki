@@ -20,7 +20,7 @@ The user token is created in https://s01.oss.sonatype.org/
 
 ### Publish snapshot
 
-Snapshots can be published e.g. for testing the release process or for making unreleased package available to download for other reasons.
+Snapshots can be published for testing the release process or for making unreleased package available to download for other reasons.
 
 Use following process to publish a snapshot:
 
