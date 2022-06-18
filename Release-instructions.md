@@ -57,7 +57,7 @@ To deploy a release to Maven Central https://repo1.maven.org/maven2/.
 8. Once succesfully closed, click `Release`.
 8. Tag the release in git.
 9. Update `gradle.properties` for the next development version number (include `-SNAPSHOT` suffix).
-10. Push to github.
+10. Push to github `git push && git push --tags`.
 11. Create release https://github.com/tsaarni/certy/releases/new.
 
 Info from the jira ticket when ordered the namespace:
