@@ -20,10 +20,15 @@ The user token is created in https://s01.oss.sonatype.org/
 
 ### Publish snapshot
 
+Snapshots can be published e.g. for testing the release process or for making unreleased package available to download for other reasons.
+
+Use following process to publish a snapshot:
+
 1. Check that `version` number in `gradle.properties` has `-SNAPSHOT` suffix.
 2. Run `gradle publish` to deploy (gpg passphrase will be prompted for signing).
 
-The snapshot can now be used as dependency, but since snapshots are NOT synced to Maven Central Repository, the snapshot repository needs to be added.
+Snapshots are NOT synchronized in Maven Central Repository.
+To use snapshots as dependency for a project, the snapshot repository URL must be added.
 With gradle that is done by adding following in `build.gradle`:
 
 ```
@@ -35,6 +40,9 @@ repositories {
 ```
 
 ### Publish release
+
+> **Note**
+> releases cannot be deleted after promoting them from staging!
 
 To deploy a release to Maven Central.
 
