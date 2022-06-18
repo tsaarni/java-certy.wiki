@@ -42,7 +42,7 @@ repositories {
 ### Publish release
 
 > **Note**
-> releases cannot be deleted after promoting them from staging!
+> releases cannot be deleted after promoting them to release from staging!
 
 To deploy a release to Maven Central.
 
