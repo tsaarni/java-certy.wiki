@@ -52,4 +52,5 @@ Synchronizing release to Maven Central runs roughly every 2 hours.
 ## Links
 
 * Instructions for releasing at Sonatype OSSRH (OSS Repository Hosting) https://central.sonatype.org/publish/release/
+* Publishing guide https://central.sonatype.org/publish/publish-guide/
 * The jira issue for requesting `fi.protonode` namespace https://issues.sonatype.org/browse/OSSRH-81823
