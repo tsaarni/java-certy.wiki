@@ -35,6 +35,9 @@ With gradle that is done by adding following in `build.gradle`:
 repositories {
     maven {
         url 'https://s01.oss.sonatype.org/content/repositories/snapshots/'
+        mavenContent {
+            snapshotsOnly()
+        }
     }
 }
 ```
