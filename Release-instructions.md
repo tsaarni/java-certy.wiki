@@ -53,8 +53,10 @@ To deploy a release to Maven Central.
 6. Click `Close` (or `Drop` to delete the staging repository).
 7. Wait for the checks to run (click `Refresh` to update status).
 8. Once succesfully closed, click `Release`.
-8. Tag the release and push tag to github.
-9. Update the version number to the next development `-SNAPSHOT` version in `gradle.properties` and push to github.
+8. Tag the release in git.
+9. Update `gradle.properties` for the development version number (with `-SNAPSHOT` suffic).
+10. Push to github.
+11. Create release page.
 
 ## Links
 
