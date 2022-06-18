@@ -47,7 +47,7 @@ To deploy a release to Maven Central.
 8. Tag the release and push tag to github.
 9. Update the version number to the next development `-SNAPSHOT` version in `gradle.properties` and push to github.
 
-Synchronizing release to Maven Central will typically happen within 30 minutes.
+Synchronizing release to Maven Central runs roughly every 2 hours.
 
 ## Links
 
