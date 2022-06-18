@@ -62,7 +62,7 @@ To deploy a release to Maven Central https://repo1.maven.org/maven2/.
 
 Info from the jira ticket when ordered the namespace:
 
-> Your component will be available to the public on Central https://repo1.maven.org/maven2/, typically within 30 minutes, though updates to > https://search.maven.org can take up to four hours.
+> Your component will be available to the public on Central https://repo1.maven.org/maven2/, typically within 30 minutes, though updates to https://search.maven.org can take up to four hours.
 
 ## Links
 
