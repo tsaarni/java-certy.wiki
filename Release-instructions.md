@@ -1,7 +1,7 @@
 
 ## Preparations
 
-Configure the gpg key ID and credentials to `~/.gradle/gradle.properties`
+Configure the gpg key ID and Sonatype OSSRH (OSS Repository Hosting) credentials to `~/.gradle/gradle.properties`
 
 ```console
 signing.gnupg.keyName=<KEY ID>
