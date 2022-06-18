@@ -41,10 +41,9 @@ repositories {
 
 ### Publish release
 
-> **Note**
-> releases cannot be deleted after promoting them to release from staging!
+⚠️ **Warning**: releases cannot be deleted after promoting them to release from staging!
 
-To deploy a release to Maven Central.
+To deploy a release to Maven Central https://repo1.maven.org/maven2/.
 
 1. Update the to-be-released version number in `gradle.properties`.
 2. Run `gradle publish` to deploy (gpg passphrase will be prompted for signing).
@@ -56,7 +55,11 @@ To deploy a release to Maven Central.
 8. Tag the release in git.
 9. Update `gradle.properties` for the next development version number (include `-SNAPSHOT` suffix).
 10. Push to github.
-11. Create release page.
+11. Create release https://github.com/tsaarni/certy/releases/new.
+
+Info from the jira ticket when ordered the namespace:
+
+> Your component will be available to the public on Central https://repo1.maven.org/maven2/, typically within 30 minutes, though updates to > https://search.maven.org can take up to four hours.
 
 ## Links
 
