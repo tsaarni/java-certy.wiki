@@ -64,7 +64,7 @@ Follow the steps to publish release to Maven Central https://repo1.maven.org/mav
 1. Click `Release` once successfully closed.
 1. Update [`gradle.properties`](https://github.com/tsaarni/certy/blob/main/gradle.properties) for the next development version number by stepping version number and including `-SNAPSHOT` suffix.
 1. Push changes to github by running `git push && git push --tags`.
-1. Create githubrelease page at https://github.com/tsaarni/certy/releases/new.
+1. Create github release by submitting form at https://github.com/tsaarni/certy/releases/new.
 
 Info from the jira ticket when ordered the namespace:
 
