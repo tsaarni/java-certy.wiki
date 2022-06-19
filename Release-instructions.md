@@ -72,6 +72,6 @@ Info from the jira ticket when ordered the namespace:
 
 ## Links
 
-* Requiremements for packages to be published https://central.sonatype.org/publish/requirements/
-* Instructions for releasing at Sonatype OSSRH (OSS Repository Hosting) https://central.sonatype.org/publish/release/
-* Publishing guide https://central.sonatype.org/publish/publish-guide/
+* Requiremements for packages to be published https://central.sonatype.org/publish/requirements/.
+* Instructions for releasing at Sonatype OSSRH (OSS Repository Hosting) https://central.sonatype.org/publish/release/.
+* Publishing guide https://central.sonatype.org/publish/publish-guide/.
