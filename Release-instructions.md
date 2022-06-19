@@ -66,7 +66,7 @@ Follow the steps to publish release to Maven Central https://repo1.maven.org/mav
 1. Push changes `git push && git push --tags`.
 1. Create github release by submitting form at https://github.com/tsaarni/certy/releases/new.
 
-Info from the jira ticket when ordered the namespace:
+How long will it take for the package to be synced to Maven Central? From the [Jira ticket](https://issues.sonatype.org/browse/OSSRH-81823) at the time when ordering the namespace:
 
 > Your component will be available to the public on Central https://repo1.maven.org/maven2/, typically within 30 minutes, though updates to https://search.maven.org can take up to four hours.
 
