@@ -72,6 +72,6 @@ How long will it take for the package to be synchronized to Maven Central Reposi
 
 ## Links
 
-* Requiremements for packages to be published https://central.sonatype.org/publish/requirements/.
+* Requiremements for packages to be published at Maven Central https://central.sonatype.org/publish/requirements/.
 * Instructions for releasing at Sonatype OSSRH (OSS Repository Hosting) https://central.sonatype.org/publish/release/.
 * Publishing guide https://central.sonatype.org/publish/publish-guide/.
