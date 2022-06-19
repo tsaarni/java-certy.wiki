@@ -33,7 +33,7 @@ Follow the steps to publish a snapshot:
 1. Check that `version` number in [`gradle.properties`](https://github.com/tsaarni/certy/blob/main/gradle.properties) has `-SNAPSHOT` suffix.
 1. Run `gradle publish` to deploy. GPG passphrase will be prompted for signing.
 
-Snapshots are NOT synchronized in Maven Central Repository.
+Snapshots are NOT synchronized to Maven Central Repository.
 Therefore, to use snapshots as dependency for a project, the snapshot repository URL must be added to the project.
 If using gradle it is done by adding following into `build.gradle`:
 
@@ -66,7 +66,7 @@ Follow the steps to publish release to Maven Central https://repo1.maven.org/mav
 1. Push changes `git push && git push --tags`.
 1. Create github release by submitting form at https://github.com/tsaarni/certy/releases/new.
 
-How long will it take for the package to be synced to Maven Central? From the [Jira ticket](https://issues.sonatype.org/browse/OSSRH-81823) at the time when ordering the namespace:
+How long will it take for the package to be synchronized to Maven Central Repository? From the [Jira ticket](https://issues.sonatype.org/browse/OSSRH-81823) at the time when ordering the namespace:
 
 > Your component will be available to the public on Central https://repo1.maven.org/maven2/, typically within 30 minutes, though updates to https://search.maven.org can take up to four hours.
 
