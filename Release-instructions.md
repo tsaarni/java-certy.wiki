@@ -3,7 +3,7 @@
 Namespace `fi.protonode` was created in Maven Central to publish packages.
 The request for reserving namespace was done via Jira issue https://issues.sonatype.org/browse/OSSRH-81823.
 
-[`build.gradle`](https://github.com/tsaarni/certy/blob/main/lib/build.gradle) must be set up for publishing and signing, according to [Maven Central requirements](https://central.sonatype.org/publish/requirements/).
+[`build.gradle`](https://github.com/tsaarni/certy/blob/main/lib/build.gradle) was set up for publishing and signing, according to [Maven Central requirements](https://central.sonatype.org/publish/requirements/).
 
 GPG key for signing packages must be available and published in GPG keyserver(s).
 
