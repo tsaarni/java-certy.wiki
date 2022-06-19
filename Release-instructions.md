@@ -50,7 +50,7 @@ repositories {
 
 ### Publish release
 
-> ⚠️ **Warning**: releases cannot be deleted after promoting them to release from staging!
+> ⚠️ **Warning**: Package cannot be deleted after promoting it to release from staging!
 
 Follow the steps to publish release to Maven Central https://repo1.maven.org/maven2/:
 
