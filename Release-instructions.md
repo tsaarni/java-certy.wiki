@@ -16,11 +16,11 @@ ossrhUsername=<USER NAME>
 ossrhPassword=<TOKEN>
 ```
 
-The user token is created at https://s01.oss.sonatype.org/
+Follow the steps to crete user token:
 
-1. Click `Profile` in upper right corner of the page
-1. Select `User token` from drop-down menu
-
+1. Login to https://s01.oss.sonatype.org/.
+1. Click `Profile` in upper right corner of the page.
+1. Select `User token` from drop-down menu.
 
 ## Release process
 
