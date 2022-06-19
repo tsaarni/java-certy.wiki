@@ -54,8 +54,8 @@ repositories {
 
 Follow the steps to publish release to Maven Central https://repo1.maven.org/maven2/:
 
-1. Update the to-be-released version number in [`gradle.properties`](https://github.com/tsaarni/certy/blob/main/gradle.properties) by removing `-SNAPSHOT` and commit that as to-be-released version.
-1. Tag the release in git.
+1. Update the to-be-released version number in [`gradle.properties`](https://github.com/tsaarni/certy/blob/main/gradle.properties) by removing `-SNAPSHOT` and commit that as to-be-released version: `git add gradle.properties && git commit -m "release vX.Y.Z"`.
+1. Tag the release `git tag vX.Y.Z`.
 1. Run `gradle publish` to deploy. GPG passphrase will be prompted for signing.
 1. Login to https://s01.oss.sonatype.org/ to promote the upload to release.
 1. Click [Staging repositories](https://s01.oss.sonatype.org/#stagingRepositories) and check that uploaded files look OK.
@@ -63,7 +63,7 @@ Follow the steps to publish release to Maven Central https://repo1.maven.org/mav
 1. Wait for the checks to run. Click `Refresh` to update the status.
 1. Click `Release` once successfully closed.
 1. Update [`gradle.properties`](https://github.com/tsaarni/certy/blob/main/gradle.properties) for the next development version number by stepping version number and including `-SNAPSHOT` suffix.
-1. Push changes to github by running `git push && git push --tags`.
+1. Push changes `git push && git push --tags`.
 1. Create github release by submitting form at https://github.com/tsaarni/certy/releases/new.
 
 Info from the jira ticket when ordered the namespace:
