@@ -1,35 +1,41 @@
-
 ## Preparations
 
-Configure the gpg key ID and Sonatype OSSRH (OSS Repository Hosting) credentials to `~/.gradle/gradle.properties`
+Namespace `fi.protonode` was created in Maven Central to publish packages.
+The request for reserving namespace was done via Jira issue https://issues.sonatype.org/browse/OSSRH-81823.
+
+[`build.gradle`](https://github.com/tsaarni/certy/blob/main/lib/build.gradle) must be set up for publishing and signing, according to [Maven Central requirements](https://central.sonatype.org/publish/requirements/).
+
+GPG key for signing packages must be available and published in GPG keyserver(s).
+
+The GPG key ID and Sonatype OSSRH (OSS Repository Hosting) credentials must be configured in `~/.gradle/gradle.properties` as following:
 
 ```console
 signing.gnupg.keyName=<KEY ID>
 signing.gnupg.executable=gpg
-ossrhUsername=<USENAME>
-ossrhPassword=<ACCESS TOKEN>
+ossrhUsername=<USER NAME>
+ossrhPassword=<TOKEN>
 ```
 
-The user token is created in https://s01.oss.sonatype.org/
+The user token is created at https://s01.oss.sonatype.org/
 
 1. Click `Profile` in upper right corner of the page
-2. Select `User token` from drop-down menu
+1. Select `User token` from drop-down menu
 
 
 ## Release process
 
 ### Publish snapshot
 
-Snapshots can be published for testing the release process or for making unreleased package available to download for other reasons.
+Snapshots can be published for testing the release process or for making unreleased package available for users to download for other reasons.
 
-Use following process to publish a snapshot:
+Follow the steps to publish a snapshot:
 
-1. Check that `version` number in `gradle.properties` has `-SNAPSHOT` suffix.
-2. Run `gradle publish` to deploy (gpg passphrase will be prompted for signing).
+1. Check that `version` number in [`gradle.properties`](https://github.com/tsaarni/certy/blob/main/gradle.properties) has `-SNAPSHOT` suffix.
+1. Run `gradle publish` to deploy. GPG passphrase will be prompted for signing.
 
 Snapshots are NOT synchronized in Maven Central Repository.
-To use snapshots as dependency for a project, the snapshot repository URL must be added.
-With gradle that is done by adding following in `build.gradle`:
+Therefore, to use snapshots as dependency for a project, the snapshot repository URL must be added to the project.
+If using gradle it is done by adding following into `build.gradle`:
 
 ```
 repositories {
@@ -44,21 +50,21 @@ repositories {
 
 ### Publish release
 
-⚠️ **Warning**: releases cannot be deleted after promoting them to release from staging!
+> ⚠️ **Warning**: releases cannot be deleted after promoting them to release from staging!
 
-To deploy a release to Maven Central https://repo1.maven.org/maven2/.
+Follow the steps to publish release to Maven Central https://repo1.maven.org/maven2/:
 
-1. Update the to-be-released version number in `gradle.properties`.
-2. Run `gradle publish` to deploy (gpg passphrase will be prompted for signing).
-4. Login to https://s01.oss.sonatype.org/.
-5. Click [Staging repositories](https://s01.oss.sonatype.org/#stagingRepositories) and check everything looks OK.
-6. Click `Close` (or `Drop` to delete the staging repository).
-7. Wait for the checks to run (click `Refresh` to update status).
-8. Once succesfully closed, click `Release`.
-8. Tag the release in git.
-9. Update `gradle.properties` for the next development version number (include `-SNAPSHOT` suffix).
-10. Push to github `git push && git push --tags`.
-11. Create release https://github.com/tsaarni/certy/releases/new.
+1. Update the to-be-released version number in [`gradle.properties`](https://github.com/tsaarni/certy/blob/main/gradle.properties) by removing `-SNAPSHOT` and commit that as to-be-released version.
+1. Tag the release in git.
+1. Run `gradle publish` to deploy. GPG passphrase will be prompted for signing.
+1. Login to https://s01.oss.sonatype.org/ to promote the upload to release.
+1. Click [Staging repositories](https://s01.oss.sonatype.org/#stagingRepositories) and check that uploaded files look OK.
+1. Click `Close` to proceed or `Drop` to delete the staging repository if something was wrong.
+1. Wait for the checks to run. Click `Refresh` to update the status.
+1. Click `Release` once successfully closed.
+1. Update [`gradle.properties`](https://github.com/tsaarni/certy/blob/main/gradle.properties) for the next development version number by stepping version number and including `-SNAPSHOT` suffix.
+1. Push changes to github by running `git push && git push --tags`.
+1. Create githubrelease page at https://github.com/tsaarni/certy/releases/new.
 
 Info from the jira ticket when ordered the namespace:
 
@@ -66,6 +72,6 @@ Info from the jira ticket when ordered the namespace:
 
 ## Links
 
+* Requiremements for packages to be published https://central.sonatype.org/publish/requirements/
 * Instructions for releasing at Sonatype OSSRH (OSS Repository Hosting) https://central.sonatype.org/publish/release/
 * Publishing guide https://central.sonatype.org/publish/publish-guide/
-* The jira issue for requesting `fi.protonode` namespace https://issues.sonatype.org/browse/OSSRH-81823
