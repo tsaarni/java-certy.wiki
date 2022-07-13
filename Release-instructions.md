@@ -48,6 +48,8 @@ repositories {
 }
 ```
 
+Snapshot release will be available at https://s01.oss.sonatype.org/content/repositories/snapshots/ immediately.
+
 ### Publish release
 
 > ⚠️ **Warning**: Package cannot be deleted after promoting it to release from staging!
