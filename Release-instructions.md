@@ -10,7 +10,7 @@ GPG key for signing packages must be available and published in GPG keyserver(s)
 The GPG key ID and Sonatype OSSRH (OSS Repository Hosting) credentials must be configured in `~/.gradle/gradle.properties` as following:
 
 ```console
-signing.gnupg.keyName=<KEY ID>
+signing.gnupg.keyName=<KEY ID>   # Find id with "gpg --list-keys"
 signing.gnupg.executable=gpg
 ossrhUsername=<USER NAME>
 ossrhPassword=<TOKEN>
