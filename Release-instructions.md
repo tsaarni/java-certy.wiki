@@ -49,6 +49,8 @@ repositories {
 ```
 
 Snapshot release will be available at https://s01.oss.sonatype.org/content/repositories/snapshots/ immediately.
+Same version can be published multiple times.
+Latter publish overwrites the previous version.
 
 ### Publish release
 
