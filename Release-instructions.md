@@ -63,7 +63,7 @@ Follow the steps to publish release to Maven Central https://repo1.maven.org/mav
 1. Tag the release `git tag vX.Y.Z`.
 1. Run `gradle publish` to deploy. GPG passphrase will be prompted for signing.
 1. Login to https://s01.oss.sonatype.org/ to promote the upload to release.
-1. Click [Staging repositories](https://s01.oss.sonatype.org/#stagingRepositories) and check that uploaded files look OK.
+1. Click [Staging repositories](https://s01.oss.sonatype.org/#stagingRepositories) and check that uploaded files look OK. If nothing got uploaded, re-generate user token in Profile and update `~/.gradle/gradle.properties`.
 1. Click `Close` to proceed or `Drop` to delete the staging repository if something went wrong.
 1. Wait for the checks to run. Click `Refresh` to update the status.
 1. Click `Release` once successfully closed.
