@@ -66,7 +66,7 @@ Follow the steps to publish release to Maven Central https://repo1.maven.org/mav
 1. Click [Staging repositories](https://s01.oss.sonatype.org/#stagingRepositories) and check that uploaded files look OK. If nothing got uploaded, re-generate user token in Profile and update `~/.gradle/gradle.properties`.
 1. Click `Close` to proceed or `Drop` to delete the staging repository if something went wrong.
 1. Wait for the checks to run. Click `Refresh` to update the status. The package may disappear from staging repository for a while during wait.
-1. Click `Release` once successfully closed. Package will be uploaded to https://repo1.maven.org/maven2/fi/protonode/certy/.
+1. Click `Release` once successfully closed. Files will appear in [maven central](https://repo1.maven.org/maven2/fi/protonode/certy/) after a delay.
 1. Update [`gradle.properties`](https://github.com/tsaarni/java-certy/blob/main/gradle.properties) for the next development version by stepping the version number and including `-SNAPSHOT` suffix. `git add gradle.properties && git commit -m "Updated for next snapshot version"`.
 1. Push changes `git push && git push --tags`.
 1. Create github release by submitting form at https://github.com/tsaarni/java-certy/releases/new.
