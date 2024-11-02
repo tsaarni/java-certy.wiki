@@ -64,7 +64,8 @@ Follow the steps to publish release to Maven Central https://repo1.maven.org/mav
 1. Run unit test `gradle test`.
 1. Run `gradle publish` to deploy. GPG passphrase will be prompted for signing.
 1. Login to https://s01.oss.sonatype.org/ to promote the upload to release.
-1. Click [Staging repositories](https://s01.oss.sonatype.org/#stagingRepositories) and check that uploaded files look OK. The package might take a while to appear in the staging list. If nothing got uploaded, re-generate user token in Profile and update `~/.gradle/gradle.properties`. 1. Click `Close` to proceed or `Drop` to delete the staging repository if something went wrong.
+1. Click [Staging repositories](https://s01.oss.sonatype.org/#stagingRepositories) and check that uploaded files look OK. The package might take a while to appear in the staging list. If nothing got uploaded, re-generate user token in Profile and update `~/.gradle/gradle.properties`. 
+1. Click `Close` to proceed or `Drop` to delete the staging repository if something went wrong.
 1. Wait for the checks to run. Click `Refresh` to update the status. The package may disappear from staging repository for a while during wait.
 1. Click `Release` once successfully closed. Files will appear in [this directory](https://repo1.maven.org/maven2/fi/protonode/certy/) after a delay.
 1. Update [`gradle.properties`](https://github.com/tsaarni/java-certy/blob/main/gradle.properties) for the next development version by stepping the version number and including `-SNAPSHOT` suffix. `git add gradle.properties && git commit -m "Updated for next snapshot version"`.
