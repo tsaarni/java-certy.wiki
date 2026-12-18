@@ -2,84 +2,102 @@
 
 ## Preparations
 
-Namespace `fi.protonode` is registered in the [Central Publisher Portal](https://central.sonatype.com/) for publishing packages to Maven Central. The namespace was originally created via Jira issue https://issues.sonatype.org/browse/OSSRH-81823 and later migrated to the Central Publisher Portal.
+Namespace `fi.protonode` is registered in the [Central Publisher Portal](https://central.sonatype.com/) for publishing to Maven Central.
+It was created in Jira issue [OSSRH-81823](https://issues.sonatype.org/browse/OSSRH-81823) and later migrated to the Central Publisher Portal.
 
-[build.gradle](https://github.com/tsaarni/java-certy/blob/main/build.gradle) and [lib/build.gradle](https://github.com/tsaarni/java-certy/blob/main/lib/build.gradle) are set up for publishing and signing, according to [Maven Central requirements](https://central.sonatype.org/publish/requirements/). Publishing uses [gradle-nexus/publish-plugin](https://github.com/gradle-nexus/publish-plugin/) with the [Portal OSSRH Staging API](https://central.sonatype.org/publish/publish-portal-ossrh-staging-api/).
+[build.gradle](https://github.com/tsaarni/java-certy/blob/main/build.gradle) and [lib/build.gradle](https://github.com/tsaarni/java-certy/blob/main/lib/build.gradle) are set up for publishing and signing according to the [Maven Central requirements](https://central.sonatype.org/publish/requirements/).
+Publishing uses [gradle-nexus/publish-plugin](https://github.com/gradle-nexus/publish-plugin/) with the [Portal OSSRH Staging API](https://central.sonatype.org/publish/publish-portal-ossrh-staging-api/).
 
-GPG key for signing packages must be available and published in GPG keyserver(s).
-
+The GPG key for signing must be published to GPG keyservers.
 
 ### Credentials
 
-The GPG key ID and Central Portal token must be configured in `~/.gradle/gradle.properties` as following:
+Configure the GPG key and the Central Portal token in `~/.gradle/gradle.properties`:
 
-```
-signing.gnupg.keyName=<KEY ID>   # Find id with "gpg --list-keys"
+```properties
+signing.gnupg.keyName=<KEY ID>   # find the ID with "gpg --list-keys"
 signing.gnupg.executable=gpg
 ossrhUsername=<TOKEN USERNAME>
 ossrhPassword=<TOKEN PASSWORD>
 ```
 
-Note that the username and password are **not** your login credentials. They are a token generated from the Central Publisher Portal:
+The username and password are a token, not your login credentials.
+To generate one, log in to https://central.sonatype.com/, open account settings and generate a **User Token**.
 
-1. Login to https://central.sonatype.com/.
-2. Navigate to account settings.
-3. Generate a **User Token**.
+## Versioning
 
-## Release process
+`version` in [gradle.properties](https://github.com/tsaarni/java-certy/blob/main/gradle.properties) is always the next version with a `-SNAPSHOT` suffix, for example `0.6.0-SNAPSHOT`.
+Releases override it on the command line with `-Pversion=X.Y.Z`, so no commit is needed to release.
 
-### Publish snapshot
+## Publish snapshot
 
-Snapshots can be published for testing the release process or for making unreleased packages available for users to download.
+Snapshots are for testing the release process or for sharing unreleased changes.
 
-Follow the steps to publish a snapshot:
-
-1. Check that `version` number in [gradle.properties](https://github.com/tsaarni/java-certy/blob/main/gradle.properties) has `-SNAPSHOT` suffix.
-2. Run `./gradlew publishToSonatype` to deploy. GPG passphrase will be prompted for signing.
-
-Snapshots are NOT synchronized to Maven Central Repository. Therefore, to use snapshots as dependency for a project, the snapshot repository URL must be added to the project. If using Gradle it is done by adding following into `build.gradle`:
-
+```console
+./gradlew publishToSonatype
 ```
+
+GPG asks for the passphrase.
+Publishing the same snapshot version again overwrites it. Snapshots are deleted after 90 days.
+
+Snapshots are not synchronized to Maven Central. To use one, add the snapshot repository to the project:
+
+```groovy
 repositories {
     maven {
         name = 'Central Portal Snapshots'
         url = 'https://central.sonatype.com/repository/maven-snapshots/'
-
-        // Only search this repository for the specific dependency
+        // Only search this repository for certy.
         content {
-            includeModule("fi.protonode", "certy")
+            includeModule('fi.protonode', 'certy')
         }
     }
     mavenCentral()
 }
 ```
 
-Note: Snapshots must be enabled for the namespace. This is a one-time setup done at https://central.sonatype.com/publishing/namespaces — click dropdown on `fi.protonode` → "Enable SNAPSHOTs".
+Snapshots must be enabled for the namespace. This is done once at https://central.sonatype.com/publishing/namespaces: open the dropdown of `fi.protonode` and select "Enable SNAPSHOTs".
 
-Same version can be published multiple times. Latter publish overwrites the previous version. Snapshots are cleaned up after 90 days.
+## Publish release
 
-### Publish release
+> [!WARNING]
+> A release cannot be deleted or replaced after it is published to Maven Central.
 
-> ⚠️ Warning: Package cannot be deleted or replaced after it is released to Maven Central!
+1. Check out `main` with no local changes, and set the version:
 
-Follow the steps to publish a release to Maven Central https://repo1.maven.org/maven2/:
+   ```console
+   git checkout main && git pull
+   VERSION=X.Y.Z
+   ```
 
-1. Update the to-be-released version number in [gradle.properties](https://github.com/tsaarni/java-certy/blob/main/gradle.properties) by removing `-SNAPSHOT` and commit that as to-be-released version: `git add gradle.properties && git commit -m "Updated for release vX.Y.Z"`.
-2. Tag the release `git tag vX.Y.Z`.
-3. Run unit tests `./gradlew test`.
-4. Publish and release: `./gradlew publishToSonatype closeAndReleaseSonatypeStagingRepository`. GPG passphrase will be prompted for signing. This uploads artifacts, closes the staging repository, and automatically releases to Maven Central.
-   - Alternatively, to review before releasing: `./gradlew publishToSonatype closeSonatypeStagingRepository`. Then log in to https://central.sonatype.com/publishing/deployments to review and manually release or drop.
-5. Files will appear at https://repo1.maven.org/maven2/fi/protonode/certy/ after a delay (typically within 30 minutes). Updates to https://central.sonatype.com/artifact/fi.protonode/certy can take up to four hours.
-6. Update [gradle.properties](https://github.com/tsaarni/java-certy/blob/main/gradle.properties) for the next development version by stepping the version number and including `-SNAPSHOT` suffix. `git add gradle.properties && git commit -m "Updated for next snapshot version"`.
-7. Push changes `git push && git push --tags`.
-8. Create GitHub release by submitting form at https://github.com/tsaarni/java-certy/releases/new.
+2. Tag the release, then test and publish it:
+
+   ```console
+   git tag v$VERSION
+   ./gradlew -Pversion=$VERSION test publishToSonatype closeAndReleaseSonatypeStagingRepository
+   ```
+
+   GPG asks for the passphrase.
+   To review the deployment before releasing, run `closeSonatypeStagingRepository` instead of `closeAndReleaseSonatypeStagingRepository`, then release or drop it at https://central.sonatype.com/publishing/deployments.
+
+3. Push the tag and create the GitHub release:
+
+   ```console
+   git push origin v$VERSION
+   gh release create v$VERSION --generate-notes
+   ```
+
+4. Update `version` in `gradle.properties` to the next snapshot, for example `0.7.0-SNAPSHOT`, and commit it as a normal change.
+
+Files appear at https://repo1.maven.org/maven2/fi/protonode/certy/, typically within 30 minutes.
+https://central.sonatype.com/artifact/fi.protonode/certy can take up to four hours to update.
+
+If publishing fails, nothing has been pushed. Remove the local tag with `git tag -d v$VERSION`, fix the problem and start again.
 
 ## Links
 
-- Requirements for packages to be published at Maven Central https://central.sonatype.org/publish/requirements/.
-- Portal OSSRH Staging API https://central.sonatype.org/publish/publish-portal-ossrh-staging-api/.
-- Publishing via Gradle https://central.sonatype.org/publish/publish-portal-gradle/.
-- gradle-nexus/publish-plugin https://github.com/gradle-nexus/publish-plugin/.
-- Snapshot releases https://central.sonatype.org/publish/publish-portal-snapshots/.
-
-
+- [Maven Central requirements](https://central.sonatype.org/publish/requirements/)
+- [Portal OSSRH Staging API](https://central.sonatype.org/publish/publish-portal-ossrh-staging-api/)
+- [Publishing with Gradle](https://central.sonatype.org/publish/publish-portal-gradle/)
+- [gradle-nexus/publish-plugin](https://github.com/gradle-nexus/publish-plugin/)
+- [Snapshot releases](https://central.sonatype.org/publish/publish-portal-snapshots/)
