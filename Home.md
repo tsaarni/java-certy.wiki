@@ -1,1 +1,1 @@
-Welcome to the certy wiki!
+Welcome to the java-certy wiki!
